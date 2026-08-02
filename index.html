@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Conviviales | Restaurant Bistro & Cuisine Fraîche à Albi</title>
+    <meta name="description" content="Bienvenue chez Les Conviviales à Albi. Cuisine fraîche, maison et de saison, ambiance chaleureuse et options végétariennes & sans gluten. Réservez votre table !">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #8C2D19; /* Terracotta / Vin chaleureux */
+            --primary-hover: #6E2212;
+            --accent: #D9822B; /* Ocre / Ambre */
+            --accent-light: #F4EAD3;
+            --bg-cream: #FAF6F0; /* Arrière-plan doux */
+            --bg-card: #FFFFFF;
+            --text-dark: #2C221E;
+            --text-muted: #665A55;
+            --border-color: #E6DCD3;
+            --star-color: #E5A93C;
+            --shadow-sm: 0 2px 8px rgba(44, 34, 30, 0.06);
+            --shadow-md: 0 8px 24px rgba(44, 34, 30, 0.1);
+            --shadow-lg: 0 16px 32px rgba(44, 34, 30, 0.14);
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 20px 0;
+            background: rgba(250, 246, 240, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(230, 220, 211, 0.5);
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            display: block;
+            margin-top: -4px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(140, 45, 25, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(140, 45, 25, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .badge-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--accent-light);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            border: 1px solid rgba(217, 130, 43, 0.2);
+        }
+
+        .badge-rating .stars {
+            color: var(--star-color);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .hero-title span {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 520px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .hero-highlights {
+            display: flex;
+            gap: 24px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .highlight-item i {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .hero-images {
+            position: relative;
+        }
+
+        .main-img-box {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .main-img-box img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: -25px;
+            left: -25px;
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            max-width: 240px;
+            border: 1px solid var(--border-color);
+        }
+
+        .floating-card .title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .floating-card .text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- ABOUT / PRESENTATION SECTION --- */
+        .section {
+            padding: 90px 0;
+        }
+
+        .bg-white {
+            background-color: #FFFFFF;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content p {
+            margin-bottom: 18px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .features-list li i {
+            color: var(--primary);
+            background: var(--accent-light);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .about-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .about-gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .about-gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            background: var(--bg-cream);
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .menu-card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .menu-item-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .menu-item-desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .menu-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .tag-veg { background: #E8F5E9; color: #2E7D32; }
+        .tag-gf { background: #FFF8E1; color: #F57F17; }
+        .tag-fresh { background: #E3F2FD; color: #1565C0; }
+
+        .menu-notice {
+            text-align: center;
+            margin-top: 40px;
+            background: var(--accent-light);
+            padding: 16px;
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        /* --- REVIEWS / AVIS SECTION --- */
+        .reviews-summary {
+            background: #FFFFFF;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .rating-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .rating-score {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--primary);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .rating-stars-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .rating-stars-col .stars {
+            color: var(--star-color);
+            font-size: 1.2rem;
+        }
+
+        .review-tags-filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            background: var(--bg-cream);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .reviewer-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .reviewer-info span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .review-stars {
+            color: var(--star-color);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- INFO / HORAIRES & CONTACT SECTION --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 36px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-title {
+            font-size: 1.6rem;
+            margin-bottom: 24px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            font-weight: 600;
+        }
+
+        .hours-time {
+            color: var(--text-muted);
+        }
+
+        .hours-item.today {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contact-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--accent-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h5 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .contact-text p, .contact-text a {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .contact-text a:hover {
+            color: var(--primary);
+        }
+
+        .map-wrapper {
+            margin-top: 30px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            height: 220px;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: #FAF6F0;
+            padding: 60px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .footer-desc {
+            color: #A39690;
+            font-size: 0.95rem;
+            max-width: 360px;
+            margin-bottom: 20px;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #A39690;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8C7E77;
+        }
+
+        /* --- MODAL DE RÉSERVATION --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #FFFFFF;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            padding: 32px;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.4rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(140, 45, 25, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid, .info-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .main-img-box img {
+                height: 360px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #FFFFFF;
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: var(--shadow-md);
+                display: none;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero {
+                padding-top: 110px;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .floating-card {
+                position: relative;
+                bottom: 0;
+                left: 0;
+                max-width: 100%;
+                margin-top: 16px;
+            }
+
+            .reviews-summary {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-utensils" style="font-size: 1.6rem; color: var(--primary);"></i>
+                <div>
+                    <span class="logo-text">Les Conviviales</span>
+                    <span class="logo-subtitle">Bistro & Cuisine locale</span>
+                </div>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+                <li><a href="#apropos" class="nav-link">À propos</a></li>
+                <li><a href="#menu" class="nav-link">Carte & Menu</a></li>
+                <li><a href="#avis" class="nav-link">Avis (4.7★)</a></li>
+                <li><a href="#contact" class="nav-link">Contact & Accès</a></li>
+                <li><a href="#reserver" class="btn btn-primary btn-modal-open"><i class="fa-regular fa-calendar-check"></i> Réserver</a></li>
+            </ul>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu Mobile">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ACCUEIL / HERO SECTION -->
+    <section id="accueil" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text-content">
+                    <div class="badge-rating">
+                        <span class="stars"><i class="fa-solid fa-star"></i> 4.7 / 5</span>
+                        <span>(40 avis Google Maps)</span>
+                    </div>
+                    <h1 class="hero-title">Une cuisine <span>généreuse</span> et faite maison à Albi</h1>
+                    <p class="hero-description">
+                        Découvrez une atmosphère chaleureuse au cœur d'Albi. Produits frais du marché, assiettes gourmandes adaptées à tous (végétarien, sans gluten, vegan) et le sourire de deux gérantes passionnées.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#reserver" class="btn btn-primary btn-modal-open"><i class="fa-solid fa-utensils"></i> Réserver une table</a>
+                        <a href="#menu" class="btn btn-outline"><i class="fa-solid fa-book-open"></i> Découvrir le menu</a>
+                    </div>
+                    <div class="hero-highlights">
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-leaf"></i>
+                            <span>100% Produits Frais</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-euro-sign"></i>
+                            <span>10–20 € par personne</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-sun"></i>
+                            <span>Terrasse ensoleillée</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-images">
+                    <div class="main-img-box">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" alt="Restaurant Les Conviviales Albi - Intérieur et plats">
+                    </div>
+                    <div class="floating-card">
+                        <div class="title"><i class="fa-solid fa-heart" style="color: var(--primary);"></i> Accueil Convivial</div>
+                        <div class="text">"Deux gérantes d'une gentillesse incroyable et très arrangeantes pour tous les régimes !"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À PROPOS SECTION -->
+    <section id="apropos" class="section bg-white">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-gallery">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Atmosphère chaleureuse bistro">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Plat gourmand aux légumes frais">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" alt="Sélection de vins">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" alt="Plat maison savoureux">
+                </div>
+                
+                <div class="about-content">
+                    <span class="section-subtitle">Notre Histoire & Esprit</span>
+                    <h2 class="section-title">Petit par la taille, grand par le cœur</h2>
+                    <p>
+                        Bienvenue chez <strong>Les Conviviales</strong> ! Situé sur la charmante place du Foirail Castelviel à Albi, notre restaurant bistro privilégie le partage, le goût authentique et le plaisir de recevoir.
+                    </p>
+                    <p>
+                        Notre philosophie ? Une petite carte qui évolue selon les arrivages du marché, préparée avec amour à partir de produits frais et locaux. Nous tenons particulièrement à ce que chacun se sente le bienvenu : c'est pourquoi nous adaptons nos recettes avec plaisir aux régimes végétariens, vegans et sans gluten.
+                    </p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> Cuisine de saison</li>
+                        <li><i class="fa-solid fa-check"></i> Options Vegan & Sans Gluten</li>
+                        <li><i class="fa-solid fa-check"></i> Service rapide & souriant</li>
+                        <li><i class="fa-solid fa-check"></i> Terrasse ombragée</li>
+                        <li><i class="fa-solid fa-check"></i> Sélection Vins du Tarn</li>
+                        <li><i class="fa-solid fa-check"></i> Rapport qualité-prix imbattable</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Arrivages & Saison</span>
+                <h2 class="section-title">La Carte du Moment</h2>
+                <p>Formules entre 10€ et 20€. Notre carte change régulièrement au gré du marché pour vous garantir une fraîcheur absolue.</p>
+            </div>
+
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-filter="all">Tout</button>
+                <button class="tab-btn" data-filter="entrees">Entrées</button>
+                <button class="tab-btn" data-filter="plats">Plats Principaux</button>
+                <button class="tab-btn" data-filter="desserts">Desserts</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Plat 1 -->
+                <div class="menu-card" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Bowl Convivial du Marché">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3 class="menu-item-title">Bowl Convivial du Marché</h3>
+                            <span class="menu-item-price">14.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Légumes rôtis de saison, quinoa aux herbes fraîches, houmous maison à la betterave et graines torréfiées.</p>
+                        <div class="menu-tags">
+                            <span class="tag tag-veg">Végétarien</span>
+                            <span class="tag tag-gf">Sans Gluten</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plat 2 -->
+                <div class="menu-card" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Pièce du Boucher & Frites Maison">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3 class="menu-item-title">Pièce du Boucher Aubrac</h3>
+                            <span class="menu-item-price">17.00 €</span>
+                        </div>
+                        <p class="menu-item-desc">Viande d'origine locale saisie à la perfection, jus réduit au thym, accompagnée de nos frites croustillantes maison.</p>
+                        <div class="menu-tags">
+                            <span class="tag tag-fresh">Frais & Local</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plat 3 -->
+                <div class="menu-card" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Pavé de Saumon Snacké">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3 class="menu-item-title">Pavé de Saumon Snacké</h3>
+                            <span class="menu-item-price">16.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Poisson frais, émulsion d'agrumes, écrasé de pommes de terre à l'huile d'olive de première pression et roquette.</p>
+                        <div class="menu-tags">
+                            <span class="tag tag-gf">Sans Gluten</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entrée 1 -->
+                <div class="menu-card" data-category="entrees">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Velouté de Saison">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3 class="menu-item-title">Velouté Onctueux de Saison</h3>
+                            <span class="menu-item-price">6.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Potimarron grillé et châtaignes rôties, filet d'huile de noisette et croûtons dorés à l'ail.</p>
+                        <div class="menu-tags">
+                            <span class="tag tag-veg">Vegan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert 1 -->
+                <div class="menu-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Tartelette Citron Meringuée">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3 class="menu-item-title">Tartelette Citron Meringuée</h3>
+                            <span class="menu-item-price">6.00 €</span>
+                        </div>
+                        <p class="menu-item-desc">Crémeux citron jaune d'Italie, pâte sablée croustillante et meringue italienne légèrement torchée.</p>
+                        <div class="menu-tags">
+                            <span class="tag tag-fresh">Fait Maison</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert 2 -->
+                <div class="menu-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" class="menu-card-img" alt="Moelleux Chocolat Noir">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3 class="menu-item-title">Moelleux Chocolat Noir</h3>
+                            <span class="menu-item-price">6.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Cœur coulant chocolat Valrhona 70%, servi chaud avec une boule de glace artisanale à la vanille de Madagascar.</p>
+                        <div class="menu-tags">
+                            <span class="tag tag-gf">Option Sans Gluten</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-notice">
+                <i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> Une allergie ou une envie spécifique ? Prévenez-nous lors de votre réservation, nos cuisinières adaptent volontiers la plupart des plats !
+            </div>
+        </div>
+    </section>
+
+    <!-- AVIS SECTION -->
+    <section id="avis" class="section bg-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Ce qu'en disent nos clients</span>
+                <h2 class="section-title">Avis & Expériences</h2>
+                <p>Découvrez les retours authentiques laissés par nos visiteurs sur Google Maps.</p>
+            </div>
+
+            <div class="reviews-summary">
+                <div class="rating-box">
+                    <div class="rating-score">4.7</div>
+                    <div class="rating-stars-col">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">Basé sur 40 avis vérifiés</span>
+                    </div>
+                </div>
+                <div class="review-tags-filter">
+                    <span class="chip"><i class="fa-solid fa-utensils"></i> Cuisine excellente (6)</span>
+                    <span class="chip"><i class="fa-solid fa-sun"></i> Terrasse agréable (2)</span>
+                    <span class="chip"><i class="fa-solid fa-wine-glass"></i> Bon vin (2)</span>
+                    <span class="chip"><i class="fa-solid fa-smile"></i> Sourire & Humour (2)</span>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <!-- Avis 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-header">
+                            <div class="avatar">N</div>
+                            <div class="reviewer-info">
+                                <h4>Nicolas Chavardès</h4>
+                                <span>Local Guide · 20 avis</span>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Très bon repas entre deux rdv commerciaux. Vite servi, avec humour et gentillesse. Je recommande !"</p>
+                    </div>
+                    <div class="review-date">Visité en février</div>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-header">
+                            <div class="avatar" style="background-color: #D9822B;">T</div>
+                            <div class="reviewer-info">
+                                <h4>telma s.o</h4>
+                                <span>5 avis</span>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Restaurant petit mais comme le nom très convivial. Personnel de service et de cuisine d'une gentillesse incroyable ! Un grand merci, nous serons ravies de revenir lors de notre prochaine escapade à Albi."</p>
+                    </div>
+                    <div class="review-date">Visité en février</div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-header">
+                            <div class="avatar" style="background-color: #2E7D32;">A</div>
+                            <div class="reviewer-info">
+                                <h4>Astrid Genieys</h4>
+                                <span>11 avis · 2 photos</span>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Très bonne expérience, les deux gérantes sont supers gentilles et très arrangeantes (s'adaptent sans gluten, vegan, végétarien) ! Ne travaillent qu'avec des produits frais car petite carte."</p>
+                    </div>
+                    <div class="review-date">Visité en février</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORAIRES & CONTACT SECTION -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nous Trouver & Réserver</span>
+                <h2 class="section-title">Horaires & Emplacement</h2>
+                <p>Venez nous rendre visite sur la place Foirail Castelviel à deux pas du centre historique d'Albi.</p>
+            </div>
+
+            <div class="info-grid">
+                <!-- Horaires -->
+                <div class="info-card">
+                    <h3 class="info-title"><i class="fa-regular fa-clock"></i> Horaires d'Ouverture</h3>
+                    <ul class="hours-list">
+                        <li class="hours-item">
+                            <span class="hours-day">Lundi</span>
+                            <span class="hours-time">Fermé</span>
+                        </li>
+                        <li class="hours-item today">
+                            <span class="hours-day">Mardi</span>
+                            <span class="hours-time">12:00 – 14:30 | 19:00 – 22:00</span>
+                        </li>
+                        <li class="hours-item">
+                            <span class="hours-day">Mercredi</span>
+                            <span class="hours-time">12:00 – 14:30 | 19:00 – 22:00</span>
+                        </li>
+                        <li class="hours-item">
+                            <span class="hours-day">Jeudi</span>
+                            <span class="hours-time">12:00 – 14:30 | 19:00 – 22:00</span>
+                        </li>
+                        <li class="hours-item">
+                            <span class="hours-day">Vendredi</span>
+                            <span class="hours-time">12:00 – 14:30 | 19:00 – 22:30</span>
+                        </li>
+                        <li class="hours-item">
+                            <span class="hours-day">Samedi</span>
+                            <span class="hours-time">12:00 – 15:00 | 19:00 – 22:30</span>
+                        </li>
+                        <li class="hours-item">
+                            <span class="hours-day">Dimanche</span>
+                            <span class="hours-time">Fermé</span>
+                        </li>
+                    </ul>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button class="btn btn-primary btn-modal-open" style="width: 100%;">
+                            <i class="fa-solid fa-phone"></i> Réserver par téléphone / ligne directe
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact & Map -->
+                <div class="info-card">
+                    <h3 class="info-title"><i class="fa-solid fa-location-dot"></i> Informations Pratiques</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-map-pin"></i></div>
+                            <div class="contact-text">
+                                <h5>Adresse</h5>
+                                <p>5 Pl. Foirail Castelviel, 81000 Albi, France</p>
+                                <span style="font-size: 0.85rem; color: var(--text-muted); display:block;">Plus Code: W4GP+PV Albi</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="contact-text">
+                                <h5>Téléphone</h5>
+                                <p><a href="tel:0981047038">09 81 04 70 38</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-utensils"></i></div>
+                            <div class="contact-text">
+                                <h5>Services & Budget</h5>
+                                <p>Repas sur place · Terrasse · 10–20 € par personne</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-wrapper">
+                        <iframe src="https://maps.google.com/maps?q=5%20Pl.%20Foirail%20Castelviel,%2081000%20Albi&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">Les Conviviales</div>
+                    <p class="footer-desc">Votre bistro convivial à Albi. Cuisine maison fraîche, accueil chaleureux et moments gourmands partagés.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-btn" aria-label="Google Maps"><i class="fa-brands fa-google"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#apropos">À propos</a></li>
+                        <li><a href="#menu">Carte & Plats</a></li>
+                        <li><a href="#avis">Avis Clients</a></li>
+                        <li><a href="#contact">Accès & Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Contact Rapide</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-phone" style="margin-right: 8px;"></i> 09 81 04 70 38</li>
+                        <li><i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i> 5 Pl. Foirail Castelviel, Albi</li>
+                        <li><i class="fa-solid fa-euro-sign" style="margin-right: 8px;"></i> 10–20 € par personne</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; <span id="year"></span> Les Conviviales Albi. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE RÉSERVATION -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+            <h3 class="font-serif" style="font-size: 1.8rem; color: var(--primary); margin-bottom: 8px;">Réserver une Table</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+                Réservez rapidement en ligne ou appelez-nous directement au <strong style="color: var(--text-dark);">09 81 04 70 38</strong>.
+            </p>
+            <form id="bookingForm" onsubmit="event.preventDefault(); alert('Merci ! Votre demande de réservation a bien été envoyée. Nous vous confirmerons la table très rapidement.'); document.getElementById('bookingModal').classList.remove('active');">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" class="form-control" placeholder="Votre nom" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="06 12 34 56 78" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Couverts</label>
+                        <select id="guests" class="form-control" required>
+                            <option value="1">1 personne</option>
+                            <option value="2" selected>2 personnes</option>
+                            <option value="3">3 personnes</option>
+                            <option value="4">4 personnes</option>
+                            <option value="5">5+ personnes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Heure</label>
+                        <select id="time" class="form-control" required>
+                            <option value="12:00">12:00</option>
+                            <option value="12:30">12:30</option>
+                            <option value="13:00">13:00</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:00">20:00</option>
+                            <option value="20:30">20:30</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Régime particulier / Demandes spéciales</label>
+                    <input type="text" id="notes" class="form-control" placeholder="Ex: Sans gluten, végétarien, chaise haute...">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    Confirmer la réservation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTEGRÉ -->
+    <script>
+        // Année dynamique dans le footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Animation de la barre de navigation au défilement
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Menu Mobile Hamburger
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = hamburgerBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Fermeture automatique du menu mobile au clic sur un lien
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburgerBtn.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+        // Filtres interactifs du Menu
+        const filterBtns = document.querySelectorAll('.tab-btn');
+        const menuCards = document.querySelectorAll('.menu-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                menuCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Gestion de la Pop-up / Modal de Réservation
+        const modal = document.getElementById('bookingModal');
+        const openBtns = document.querySelectorAll('.btn-modal-open');
+        const closeBtn = document.getElementById('closeModalBtn');
+
+        openBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.classList.add('active');
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Date par défaut dans le formulaire (aujourd'hui)
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+            dateInput.min = today;
+        }
+    </script>
+</body>
+</html>
